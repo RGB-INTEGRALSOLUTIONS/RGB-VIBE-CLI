@@ -1,0 +1,45 @@
+name: Android CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      # NOTA: este repositorio NO incluye gradlew, gradlew.bat ni
+      # gradle-wrapper.jar, de forma deliberada. La máquina que redactó la
+      # Fase 1 no tiene Java ni Gradle instalados, y gradle-wrapper.jar es un
+      # binario que no se puede redactar a mano (y nunca se debe falsificar
+      # con un script escrito a mano). Por eso el flujo usa el comando
+      # `gradle` instalado por gradle/actions/setup-gradle, y el wrapper se
+      # genera localmente con: gradle wrapper --gradle-version 9.6.0
+      # (ver README.md, sección "Compilar sin Android Studio").
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: rgb-vibe-cli-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
