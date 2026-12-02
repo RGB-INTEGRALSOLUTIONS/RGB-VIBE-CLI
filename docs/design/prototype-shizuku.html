@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico Shizuku — RGB VIBE CLI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9333EA',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#A855F7',
+        'primary-container': '#24103B',
+        'on-primary-container': '#E9D5FF',
+        'surface': '#06070A',
+        'surface-container-low': '#0B0D13',
+        'surface-container': '#0E1017',
+        'surface-container-high': '#161923',
+        'surface-container-highest': '#1E2230',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'on-surface-muted': '#6B7280',
+        'outline': '#272C3D',
+        'outline-variant': '#1A1E2B',
+        'status-active': '#10B981',
+        'status-active-container': '#06281E',
+        'on-status-active-container': '#6EE7B7',
+        'status-warning': '#F59E0B',
+        'status-warning-container': '#2B1E05',
+        'on-status-warning-container': '#FCD34D',
+        'status-danger': '#EF4444',
+        'status-danger-container': '#2D0E12',
+        'on-status-danger-container': '#FCA5A5',
+        'status-network': '#38BDF8',
+        'status-network-container': '#082436',
+        'on-status-network-container': '#7DD3FC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '17px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Context Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../rgb-vibe-cli/RgbVibeCli.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Cerrar diagnóstico" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </a>
+        <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RGB VIBE CLI</span>
+      </div>
+      <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">DIAGNÓSTICO IPC</span>
+    </header>
+
+    <!-- Centered Diagnostic Card / Dialog -->
+    <main class="my-auto">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Amber / Red Status Header -->
+        <header class="flex flex-col gap-gutter-12">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="status-pill" data-component-id="badge-risk-write" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs bg-status-warning-container text-on-status-warning-container border border-status-warning/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-sm">SHIZUKU NO DISPONIBLE O INACTIVO</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Privilegios de Shizuku requeridos
+            </h1>
+            <p id="state-explanation" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              El puente Binder está inactivo o el permiso para RGB VIBE CLI aún está pendiente de autorización. Inicia el servicio de Shizuku o concede el acceso para ejecutar este comando.
+            </p>
+          </div>
+        </header>
+
+        <!-- Diagnostic State Breakdown -->
+        <section aria-label="Estado del servicio" class="bg-surface-container-low border border-outline-variant rounded p-gutter-12 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Servicio Shizuku instalado</span>
+            <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-status-active" data-design-text-token="mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
+              Detectado
+            </span>
+          </div>
+          <div class="border-t border-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Estado del Binder IPC</span>
+            <span id="diag-binder" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-status-warning" data-design-text-token="mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-warning" aria-hidden="true"></span>
+              Inactivo
+            </span>
+          </div>
+          <div class="border-t border-outline-variant pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Permiso de la aplicación</span>
+            <span id="diag-perm" class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-status-danger" data-design-text-token="mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-status-danger" aria-hidden="true"></span>
+              Pendiente
+            </span>
+          </div>
+        </section>
+
+        <!-- Blocked Command Reference -->
+        <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-12 flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+            Comando en espera
+          </span>
+          <code class="font-mono text-mono-sm text-on-surface break-words" data-design-text-token="mono-sm">rish -c &#34;pm list packages -3&#34;</code>
+        </div>
+
+        <!-- Practical Actions -->
+        <footer class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <button id="btn-solicitar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-accent active:scale-[0.99] text-on-primary px-gutter-md py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg">Solicitar permiso</span>
+          </button>
+
+          <button id="btn-reintentar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline px-gutter-md py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">Reintentar conexión</span>
+          </button>
+
+          <a href="../rgb-vibe-cli/RgbVibeCli.html" class="w-full inline-flex items-center justify-center text-center text-on-surface-variant hover:text-on-surface px-gutter-sm py-gutter-sm rounded font-body text-body-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <span data-design-text-token="body-sm">Continuar sin Shizuku (solo comandos estándar)</span>
+          </a>
+        </footer>
+      </article>
+    </main>
+
+    <!-- Discreet Footer -->
+    <footer class="pt-gutter-sm pb-gutter-xs text-center">
+      <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">
+        POWERED BY THE VAN CARTIER AUTHORITY
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var explanation = document.getElementById('state-explanation');
+      var diagBinder = document.getElementById('diag-binder');
+      var diagPerm = document.getElementById('diag-perm');
+
+      document.getElementById('btn-solicitar').addEventListener('click', function () {
+        explanation.textContent = 'Solicitud enviada al gestor de Shizuku. Acepta el diálogo del sistema para habilitar comandos privilegiados.';
+        diagPerm.className = 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-status-warning';
+        diagPerm.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-warning" aria-hidden="true"></span>Esperando';
+      });
+
+      document.getElementById('btn-reintentar').addEventListener('click', function () {
+        explanation.textContent = 'Verificando conexión con el daemon de Shizuku... Si el servicio no está iniciado, ábrelo desde la app de Shizuku.';
+        diagBinder.className = 'inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-status-warning';
+        diagBinder.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-status-warning" aria-hidden="true"></span>Comprobando';
+      });
+    })();
+  </script>
+
+
+</body></html>

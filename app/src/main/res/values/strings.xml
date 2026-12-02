@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RGB VIBE CLI</string>
+    <string name="tagline">DESARROLLA · EJECUTA · EVOLUCIONA</string>
+    <string name="powered_by">POWERED BY THE VAN CARTIER AUTHORITY</string>
+
+    <string name="nav_consola">Consola</string>
+    <string name="nav_herramientas">Herramientas</string>
+    <string name="nav_shizuku">Shizuku</string>
+
+    <string name="console_entrada_label">ENTRADA EN LENGUAJE NATURAL</string>
+    <string name="console_entrada_hint">Describe lo que quieres hacer en lenguaje natural (ej. pídele a Gemini CLI, revisa git o escanea puertos)…</string>
+    <string name="console_interpretar">Interpretar</string>
+    <string name="console_interpretando">Interpretando la instrucción…</string>
+    <string name="console_ejecutando">Ejecutando en Termux…</string>
+    <string name="console_resumen">RESUMEN</string>
+    <string name="console_salida_cruda">Salida cruda de consola (stdout / stderr)</string>
+    <string name="console_ajustes_modelo">AJUSTES DEL MODELO</string>
+    <string name="console_base_url">URL base</string>
+    <string name="console_api_key">Clave de API</string>
+    <string name="console_modelo">Modelo</string>
+    <string name="console_guardar">Guardar</string>
+
+    <string name="confirm_titulo">Comando interpretado</string>
+    <string name="confirm_ejecutar">Ejecutar</string>
+    <string name="confirm_cancelar">Cancelar</string>
+
+    <string name="tools_titulo">Herramientas CLI Adaptativas</string>
+    <string name="tools_descripcion">Herramientas disponibles para el intérprete. Edita el catálogo en JSON o restaura los valores base.</string>
+    <string name="tools_registro_activo">Registro activo (%1$d)</string>
+    <string name="tools_toca_editar">Toca para editar esquema</string>
+    <string name="tools_modo_no_interactivo">Modo no interactivo:</string>
+    <string name="tools_esquema_json">ESQUEMA JSON</string>
+    <string name="tools_restaurar">Restaurar base</string>
+    <string name="tools_validar">Validar y Guardar</string>
+    <string name="tools_json_valido">JSON VÁLIDO</string>
+    <string name="tools_json_invalido">JSON INVÁLIDO</string>
+    <string name="tools_json_sin_validar">JSON SIN VALIDAR</string>
+    <string name="tools_aplicado">Catálogo aplicado correctamente.</string>
+    <string name="tools_eliminar">Eliminar herramienta</string>
+
+    <string name="shizuku_titulo">Diagnóstico Shizuku</string>
+    <string name="shizuku_diagnostico_ipc">DIAGNÓSTICO IPC</string>
+    <string name="shizuku_solicitar">Solicitar permiso</string>
+    <string name="shizuku_reintentar">Reintentar conexión</string>
+    <string name="shizuku_continuar">Continuar sin Shizuku (solo comandos estándar)</string>
+    <string name="shizuku_como_funciona">CÓMO FUNCIONA</string>
+    <string name="shizuku_como_funciona_texto">Shizuku debe estar instalado e iniciado en el dispositivo. El permiso se solicita en la app de Shizuku. Sin él, los comandos privilegiados no se ejecutan.</string>
+    <string name="shizuku_sin_privilegiados">Sin Shizuku, los comandos privilegiados no se ejecutan. Puedes continuar solo con comandos estándar.</string>
+    <string name="shizuku_instalado">Servicio Shizuku instalado</string>
+    <string name="shizuku_binder">Estado del Binder IPC</string>
+    <string name="shizuku_permiso">Permiso de la aplicación</string>
+
+    <string name="log_stdout">stdout</string>
+    <string name="log_stderr">stderr</string>
+    <string name="log_sin_salida">Sin salida.</string>
+</resources>

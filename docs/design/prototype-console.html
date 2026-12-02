@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RGB VIBE CLI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9333EA',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#A855F7',
+        'primary-container': '#24103B',
+        'on-primary-container': '#E9D5FF',
+        'surface': '#06070A',
+        'surface-container-low': '#0B0D13',
+        'surface-container': '#0E1017',
+        'surface-container-high': '#161923',
+        'surface-container-highest': '#1E2230',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'on-surface-muted': '#6B7280',
+        'outline': '#272C3D',
+        'outline-variant': '#1A1E2B',
+        'status-active': '#10B981',
+        'status-active-container': '#06281E',
+        'on-status-active-container': '#6EE7B7',
+        'status-warning': '#F59E0B',
+        'status-warning-container': '#2B1E05',
+        'on-status-warning-container': '#FCD34D',
+        'status-danger': '#EF4444',
+        'status-danger-container': '#2D0E12',
+        'on-status-danger-container': '#FCA5A5',
+        'status-network': '#38BDF8',
+        'status-network-container': '#082436',
+        'on-status-network-container': '#7DD3FC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '17px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <div class="flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-12">
+          <!-- Geometric RGB Monogram Badge (inspired by R >_ emblem) -->
+          <div class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="rgbEdge" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A855F7"></stop>
+                  <stop offset="50%" stop-color="#38BDF8"></stop>
+                  <stop offset="100%" stop-color="#10B981"></stop>
+                </linearGradient>
+              </defs>
+              <polygon points="10,2 26,2 34,10 34,26 26,34 10,34 2,26 2,10" stroke="url(#rgbEdge)" stroke-width="1.5" fill="#0E1017"></polygon>
+              <!-- Stylized R + speed streaks -->
+              <path d="M7 12H13M6 16H11M7 20H12" stroke="#A855F7" stroke-width="1.6" stroke-linecap="round"></path>
+              <path d="M13 10H20.5C22.7 10 24.2 11.3 24.2 13.4C24.2 15.4 22.8 16.7 20.6 16.9L24.5 23H20.8L17.4 17.3H15.6V23H13V10ZM15.6 12.2V15.1H20.1C21.1 15.1 21.7 14.5 21.7 13.6C21.7 12.7 21.1 12.2 20.1 12.2H15.6Z" fill="#F3F4F6"></path>
+              <!-- Terminal >_ glyph -->
+              <path d="M21 24.5L23.5 26.5L21 28.5" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M24.8 28.5H28" stroke="#F3F4F6" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <h1 class="font-headline text-headline-lg text-on-surface tracking-tight whitespace-nowrap" data-design-text-token="headline-lg">RGB VIBE CLI</h1>
+        </div>
+
+        <!-- Shizuku State Pill (tappable) -->
+        <button id="shizuku-pill" type="button" data-component-id="badge-status-active" data-component-type="badge" data-component-variant="success" aria-label="Inspeccionar o solicitar permiso de Shizuku" class="inline-flex items-center gap-gutter-xs bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-12 py-gutter-xs rounded-full font-label text-label-sm uppercase transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent shrink-0">
+          <span id="shizuku-dot" class="w-1.5 h-1.5 rounded-full bg-status-active" aria-hidden="true"></span>
+          <span id="shizuku-label" data-design-text-token="label-sm">SHIZUKU: ACTIVE</span>
+        </button>
+      </header>
+
+      <!-- Main Single-Column Body -->
+      <main class="flex flex-col gap-gutter-md">
+
+        <!-- 1. Natural Language Prompt Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-12">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <label for="nl-prompt" class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+              Entrada en lenguaje natural
+            </label>
+          </header>
+
+          <textarea id="nl-prompt" rows="3" placeholder="Describe lo que quieres hacer en lenguaje natural (ej. pídele a Gemini CLI, revisa git o escanea puertos)..." class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent rounded p-gutter-12 font-body text-body-md text-on-surface placeholder:text-on-surface-muted resize-none transition-colors duration-state-change"></textarea>
+
+          <footer class="flex justify-end">
+            <button id="btn-interpretar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-accent active:scale-[0.99] text-on-primary px-gutter-md py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Interpretar</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 2. Command Confirmation Card -->
+        <article id="confirmation-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-12">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+              Comando interpretado
+            </h2>
+            <!-- Risk Badge -->
+            <span id="risk-badge" data-component-id="badge-risk-read" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase">
+              <span data-design-text-token="label-sm">LECTURA</span>
+            </span>
+          </header>
+
+          <!-- Monospace Translated CLI Command -->
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-12 flex items-center justify-between gap-gutter-sm">
+            <code id="cli-command" class="font-mono text-mono-md text-on-surface break-words" data-design-text-token="mono-md">git status -sb &amp;&amp; git log -n 3 --oneline</code>
+          </div>
+
+          <!-- Parsed Arguments Chips -->
+          <div id="arg-chips" class="flex flex-wrap items-center gap-gutter-sm" aria-label="Argumentos detectados">
+            <span data-component-id="badge-arg-chip" data-component-type="badge" data-component-variant="status" class="inline-flex items-center bg-surface-container-high text-on-primary-container border border-outline rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">-sb</span>
+            </span>
+            <span data-component-id="badge-arg-chip" data-component-type="badge" data-component-variant="status" class="inline-flex items-center bg-surface-container-high text-on-primary-container border border-outline rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">-n 3</span>
+            </span>
+            <span data-component-id="badge-arg-chip" data-component-type="badge" data-component-variant="status" class="inline-flex items-center bg-surface-container-high text-on-primary-container border border-outline rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              <span data-design-text-token="mono-sm">--oneline</span>
+            </span>
+          </div>
+
+          <!-- Action Buttons: Cancelar & Ejecutar -->
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="btn-cancelar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline px-gutter-md py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+              <span data-design-text-token="label-lg">Cancelar</span>
+            </button>
+            <button id="btn-ejecutar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-accent active:scale-[0.99] text-on-primary px-gutter-md py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Ejecutar</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- 3. Output Card -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-12">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+              Resultado
+            </h2>
+            <span id="exit-code" class="font-mono text-mono-sm text-status-active tabular-nums" data-design-text-token="mono-sm">exit 0</span>
+          </header>
+
+          <!-- Clean Human-Readable Summary -->
+          <p id="output-summary" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Repositorio en la rama main sincronizado con origin/main. No hay cambios pendientes y los últimos 3 commits están verificados.
+          </p>
+
+          <!-- Expandable / Collapsible Raw Console Accordion -->
+          <details data-component-id="accordion-single" data-component-type="accordion" data-component-variant="single" class="group bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+            <summary class="flex items-center justify-between gap-gutter-sm px-gutter-12 py-gutter-sm cursor-pointer list-none select-none hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Salida cruda de consola (stdout / stderr)</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="border-t border-outline-variant bg-surface p-gutter-12">
+              <pre id="raw-console" class="font-mono text-mono-sm text-on-surface-variant overflow-x-auto whitespace-pre-wrap leading-relaxed" data-design-text-token="mono-sm">$ git status -sb &amp;&amp; git log -n 3 --oneline
+## main...origin/main
+a4f92c1 feat(shizuku): binder IPC permission handshake
+83d10b4 fix(cli): sanitize quoted args in parser
+19e04a2 chore(ui): align dark obsidian tokens</pre>
+            </div>
+          </details>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Discreet Footer -->
+    <footer class="pt-gutter-sm pb-gutter-xs text-center">
+      <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">
+        POWERED BY THE VAN CARTIER AUTHORITY
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var shizukuPill = document.getElementById('shizuku-pill');
+      var shizukuDot = document.getElementById('shizuku-dot');
+      var shizukuLabel = document.getElementById('shizuku-label');
+      var isActive = true;
+
+      shizukuPill.addEventListener('click', function () {
+        isActive = !isActive;
+        if (isActive) {
+          shizukuPill.className = 'inline-flex items-center gap-gutter-xs bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-12 py-gutter-xs rounded-full font-label text-label-sm uppercase transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent shrink-0';
+          shizukuDot.className = 'w-1.5 h-1.5 rounded-full bg-status-active';
+          shizukuLabel.textContent = 'SHIZUKU: ACTIVE';
+        } else {
+          shizukuPill.className = 'inline-flex items-center gap-gutter-xs bg-status-warning-container text-on-status-warning-container border border-status-warning/30 px-gutter-12 py-gutter-xs rounded-full font-label text-label-sm uppercase transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent shrink-0';
+          shizukuDot.className = 'w-1.5 h-1.5 rounded-full bg-status-warning';
+          shizukuLabel.textContent = 'SHIZUKU: INACTIVE';
+        }
+      });
+
+      var promptInput = document.getElementById('nl-prompt');
+      var btnInterpretar = document.getElementById('btn-interpretar');
+      var btnEjecutar = document.getElementById('btn-ejecutar');
+      var btnCancelar = document.getElementById('btn-cancelar');
+      var cliCommand = document.getElementById('cli-command');
+      var riskBadge = document.getElementById('risk-badge');
+      var argChips = document.getElementById('arg-chips');
+      var outputSummary = document.getElementById('output-summary');
+      var rawConsole = document.getElementById('raw-console');
+      var exitCode = document.getElementById('exit-code');
+
+      function setRisk(label, variant) {
+        var styles = {
+          read: 'bg-status-active-container text-on-status-active-container border-status-active/30',
+          network: 'bg-status-network-container text-on-status-network-container border-status-network/30',
+          write: 'bg-status-warning-container text-on-status-warning-container border-status-warning/30',
+          privileged: 'bg-status-danger-container text-on-status-danger-container border-status-danger/30'
+        };
+        riskBadge.className = 'inline-flex items-center gap-gutter-xs border px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase ' + styles[variant];
+        riskBadge.querySelector('span').textContent = label;
+      }
+
+      function setChips(chips) {
+        argChips.innerHTML = '';
+        chips.forEach(function (chip) {
+          var el = document.createElement('span');
+          el.className = 'inline-flex items-center bg-surface-container-high text-on-primary-container border border-outline rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm';
+          el.innerHTML = '<span data-design-text-token="mono-sm"></span>';
+          el.firstChild.textContent = chip;
+          argChips.appendChild(el);
+        });
+      }
+
+      btnInterpretar.addEventListener('click', function () {
+        var val = (promptInput.value || '').toLowerCase();
+        if (val.indexOf('puerto') !== -1 || val.indexOf('nmap') !== -1 || val.indexOf('escan') !== -1) {
+          cliCommand.textContent = 'nmap -sT --top-ports 20 127.0.0.1';
+          setRisk('RED', 'network');
+          setChips(['-sT', '--top-ports 20', '127.0.0.1']);
+        } else if (val.indexOf('gemini') !== -1) {
+          cliCommand.textContent = 'gemini -p "Resume el estado del proyecto" --yolo=false';
+          setRisk('LECTURA', 'read');
+          setChips(['-p', '--yolo=false']);
+        } else if (val.indexOf('shizuku') !== -1 || val.indexOf('paquete') !== -1 || val.indexOf('app') !== -1) {
+          cliCommand.textContent = 'rish -c "pm list packages -3"';
+          setRisk('PRIVILEGIADO / SHIZUKU', 'privileged');
+          setChips(['-c', 'pm list packages', '-3']);
+        } else {
+          cliCommand.textContent = 'git status -sb && git log -n 3 --oneline';
+          setRisk('LECTURA', 'read');
+          setChips(['-sb', '-n 3', '--oneline']);
+        }
+      });
+
+      btnEjecutar.addEventListener('click', function () {
+        var cmd = cliCommand.textContent;
+        exitCode.textContent = 'exit 0';
+        exitCode.className = 'font-mono text-mono-sm text-status-active tabular-nums';
+        if (cmd.indexOf('nmap') === 0) {
+          outputSummary.textContent = 'Escaneo completado en 127.0.0.1: 2 puertos abiertos detectados (8080/tcp, 5555/tcp).';
+          rawConsole.textContent = '$ ' + cmd + '\nPORT     STATE SERVICE\n5555/tcp open  freeciv\n8080/tcp open  http-proxy\nNmap done: 1 IP address (1 host up) scanned in 0.42 seconds';
+        } else if (cmd.indexOf('rish') === 0) {
+          outputSummary.textContent = 'Se listaron 14 paquetes de usuario activos mediante el puente Shizuku.';
+          rawConsole.textContent = '$ ' + cmd + '\npackage:com.vancartier.rgbvibe\npackage:moe.shizuku.privileged.api\npackage:com.termux';
+        } else if (cmd.indexOf('gemini') === 0) {
+          outputSummary.textContent = 'Gemini CLI generó un resumen del repositorio sin realizar modificaciones.';
+          rawConsole.textContent = '$ ' + cmd + '\n[gemini-cli] Rama main limpia. Último cambio: handshake de permisos Shizuku.';
+        } else {
+          outputSummary.textContent = 'Repositorio en la rama main sincronizado con origin/main. No hay cambios pendientes y los últimos 3 commits están verificados.';
+          rawConsole.textContent = '$ ' + cmd + '\n## main...origin/main\na4f92c1 feat(shizuku): binder IPC permission handshake\n83d10b4 fix(cli): sanitize quoted args in parser\n19e04a2 chore(ui): align dark obsidian tokens';
+        }
+      });
+
+      btnCancelar.addEventListener('click', function () {
+        outputSummary.textContent = 'Ejecución cancelada por el usuario antes de invocar la terminal.';
+        exitCode.textContent = 'cancelado';
+        exitCode.className = 'font-mono text-mono-sm text-status-warning tabular-nums';
+      });
+    })();
+  </script>
+
+
+</body></html>

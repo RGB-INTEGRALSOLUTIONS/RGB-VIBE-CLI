@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas CLI Adaptativas — RGB VIBE CLI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#9333EA',
+        'on-primary': '#FFFFFF',
+        'primary-accent': '#A855F7',
+        'primary-container': '#24103B',
+        'on-primary-container': '#E9D5FF',
+        'surface': '#06070A',
+        'surface-container-low': '#0B0D13',
+        'surface-container': '#0E1017',
+        'surface-container-high': '#161923',
+        'surface-container-highest': '#1E2230',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'on-surface-muted': '#6B7280',
+        'outline': '#272C3D',
+        'outline-variant': '#1A1E2B',
+        'status-active': '#10B981',
+        'status-active-container': '#06281E',
+        'on-status-active-container': '#6EE7B7',
+        'status-warning': '#F59E0B',
+        'status-warning-container': '#2B1E05',
+        'on-status-warning-container': '#FCD34D',
+        'status-danger': '#EF4444',
+        'status-danger-container': '#2D0E12',
+        'on-status-danger-container': '#FCA5A5',
+        'status-network': '#38BDF8',
+        'status-network-container': '#082436',
+        'on-status-network-container': '#7DD3FC',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.06em', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '17px', letterSpacing: '0em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[884px] w-full max-w-[430px] mx-auto px-gutter-md py-gutter-md flex flex-col justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-md">
+      <!-- Contextual Secondary Header -->
+      <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../rgb-vibe-cli/RgbVibeCli.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Volver a RGB VIBE CLI" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface border border-outline-variant transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-on-surface tracking-tight truncate" data-design-text-token="headline-md">
+            Herramientas CLI Adaptativas
+          </h1>
+        </div>
+
+        <!-- Compact Shizuku Status Dot -->
+        <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="success" role="status" aria-label="Shizuku activo" class="inline-flex items-center gap-gutter-xs bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm uppercase shrink-0">
+          <span class="w-2 h-2 rounded-full bg-status-active" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">SHIZUKU</span>
+        </span>
+      </header>
+
+      <!-- Main Single-Column Body -->
+      <main class="flex flex-col gap-gutter-md">
+
+        <!-- Active Adaptive Tools List -->
+        <section aria-label="Herramientas activas" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <h2 class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+              Registro activo (3)
+            </h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Toca para editar esquema</span>
+          </div>
+
+          <!-- Tool Card 1: gemini-cli -->
+          <button type="button" data-tool="gemini-cli" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-card w-full text-left bg-surface-container border border-primary-accent rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">gemini-cli</span>
+                <span class="font-mono text-mono-sm text-on-primary-container bg-primary-container border border-primary/40 px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">gemini</span>
+              </div>
+              <span data-component-id="badge-risk-write" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center bg-status-warning-container text-on-status-warning-container border border-status-warning/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase shrink-0">
+                <span data-design-text-token="label-sm">SHIZUKU: OPCIONAL</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Modo no interactivo:</span>
+              <code class="font-mono text-mono-sm text-on-surface bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">--prompt</code>
+            </div>
+          </button>
+
+          <!-- Tool Card 2: git -->
+          <button type="button" data-tool="git" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-card w-full text-left bg-surface-container border border-outline hover:border-primary-accent/60 rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">git</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">git</span>
+              </div>
+              <span data-component-id="badge-risk-read" data-component-type="badge" data-component-variant="success" class="inline-flex items-center bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase shrink-0">
+                <span data-design-text-token="label-sm">SIN ELEVACIÓN</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Modo no interactivo:</span>
+              <code class="font-mono text-mono-sm text-on-surface bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">--no-pager</code>
+            </div>
+          </button>
+
+          <!-- Tool Card 3: nmap -->
+          <button type="button" data-tool="nmap" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="tool-card w-full text-left bg-surface-container border border-outline hover:border-primary-accent/60 rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+            <div class="flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">nmap</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-high border border-outline px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">nmap</span>
+              </div>
+              <span data-component-id="badge-risk-network" data-component-type="badge" data-component-variant="status" class="inline-flex items-center bg-status-network-container text-on-status-network-container border border-status-network/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase shrink-0">
+                <span data-design-text-token="label-sm">SHIZUKU: PERMITIDO</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-sm text-on-surface-variant">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Modo no interactivo:</span>
+              <code class="font-mono text-mono-sm text-on-surface bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs rounded-sm" data-design-text-token="mono-sm">-oX -</code>
+            </div>
+          </button>
+        </section>
+
+        <!-- JSON Schema Editor / Preview Block -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-12">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <label for="json-editor" class="font-title text-title-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="title-sm">
+              Esquema JSON
+            </label>
+            <span id="schema-status" data-component-id="badge-risk-read" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase shrink-0">
+              <span data-design-text-token="label-sm">JSON VÁLIDO</span>
+            </span>
+          </header>
+
+          <textarea id="json-editor" rows="9" spellcheck="false" class="w-full bg-surface-container-low border border-outline-variant focus:border-primary-accent focus:ring-1 focus:ring-primary-accent rounded p-gutter-12 font-mono text-mono-sm text-on-surface leading-relaxed resize-none transition-colors duration-state-change">{
+  &#34;id&#34;: &#34;gemini-cli&#34;,
+  &#34;binary&#34;: &#34;gemini&#34;,
+  &#34;nonInteractiveFlag&#34;: &#34;--prompt&#34;,
+  &#34;shizuku&#34;: &#34;optional&#34;,
+  &#34;riskLevel&#34;: &#34;LECTURA&#34;,
+  &#34;args&#34;: [&#34;--yolo=false&#34;]
+}</textarea>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="btn-restaurar" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container-high hover:bg-surface-container-highest text-on-surface border border-outline px-gutter-12 py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+              <span data-design-text-token="label-lg">Restaurar base</span>
+            </button>
+            <button id="btn-validar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary hover:bg-primary-accent active:scale-[0.99] text-on-primary px-gutter-12 py-gutter-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-accent">
+              <span data-design-text-token="label-lg">Validar y Guardar</span>
+            </button>
+          </footer>
+        </article>
+
+      </main>
+    </div>
+
+    <!-- Discreet Footer -->
+    <footer class="pt-gutter-sm pb-gutter-xs text-center">
+      <p class="font-label text-label-sm text-on-surface-variant uppercase tracking-widest" data-design-text-token="label-sm">
+        POWERED BY THE VAN CARTIER AUTHORITY
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var schemas = {
+        'gemini-cli': {
+          id: 'gemini-cli',
+          binary: 'gemini',
+          nonInteractiveFlag: '--prompt',
+          shizuku: 'optional',
+          riskLevel: 'LECTURA',
+          args: ['--yolo=false']
+        },
+        'git': {
+          id: 'git',
+          binary: 'git',
+          nonInteractiveFlag: '--no-pager',
+          shizuku: 'none',
+          riskLevel: 'LECTURA',
+          args: ['status -sb', 'log -n 3']
+        },
+        'nmap': {
+          id: 'nmap',
+          binary: 'nmap',
+          nonInteractiveFlag: '-oX -',
+          shizuku: 'allowed',
+          riskLevel: 'RED',
+          args: ['-sT', '--top-ports 20']
+        }
+      };
+
+      var activeTool = 'gemini-cli';
+      var editor = document.getElementById('json-editor');
+      var statusBadge = document.getElementById('schema-status');
+      var toolCards = document.querySelectorAll('.tool-card');
+
+      function setStatus(text, isValid) {
+        statusBadge.querySelector('span').textContent = text;
+        if (isValid) {
+          statusBadge.className = 'inline-flex items-center bg-status-active-container text-on-status-active-container border border-status-active/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase';
+        } else {
+          statusBadge.className = 'inline-flex items-center bg-status-danger-container text-on-status-danger-container border border-status-danger/30 px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm uppercase';
+        }
+      }
+
+      toolCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          activeTool = card.getAttribute('data-tool');
+          toolCards.forEach(function (c) {
+            c.classList.remove('border-primary-accent');
+            c.classList.add('border-outline');
+          });
+          card.classList.remove('border-outline');
+          card.classList.add('border-primary-accent');
+          editor.value = JSON.stringify(schemas[activeTool], null, 2);
+          setStatus('JSON VÁLIDO', true);
+        });
+      });
+
+      document.getElementById('btn-validar').addEventListener('click', function () {
+        try {
+          var parsed = JSON.parse(editor.value);
+          if (!parsed.id || !parsed.binary) {
+            setStatus('FALTA ID O BINARIO', false);
+            return;
+          }
+          editor.value = JSON.stringify(parsed, null, 2);
+          setStatus('GUARDADO', true);
+        } catch (e) {
+          setStatus('ERROR DE SINTAXIS', false);
+        }
+      });
+
+      document.getElementById('btn-restaurar').addEventListener('click', function () {
+        editor.value = JSON.stringify(schemas[activeTool], null, 2);
+        setStatus('BASE RESTAURADA', true);
+      });
+    })();
+  </script>
+
+
+</body></html>
