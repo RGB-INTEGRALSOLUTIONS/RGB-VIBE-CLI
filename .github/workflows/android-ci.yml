@@ -21,8 +21,22 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      # La acción setup-android instala por defecto el paquete `tools`,
+      # que Google eliminó del repositorio del SDK (cmdline-tools 16.0):
+      # `sdkmanager tools` falla con "Failed to find package 'tools'" y
+      # exit 1, antes de compilar una sola línea. `packages: ''` apaga
+      # esa instalación, y el paso siguiente instala exactamente lo que
+      # el build necesita: platform-tools, platforms;android-35 y
+      # build-tools;35.0.0 (compileSdk 35, AGP 9.5.x).
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: Install Android SDK packages
+        run: |
+          if command -v sdkmanager >/dev/null 2>&1; then SDKMANAGER=sdkmanager; else SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"; fi
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       # NOTA: este repositorio NO incluye gradlew, gradlew.bat ni
       # gradle-wrapper.jar, de forma deliberada. La máquina que redactó la
